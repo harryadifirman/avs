@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate Video Studio — FIRMAN GoStudio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f1f5f9;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        /* Mencegah zoom otomatis saat fokus input di iOS & perbaiki overflow */
+        html, body {
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input, select, textarea {
+            font-size: 16px;
+        }
+        @media (min-width: 640px) {
+            input, select, textarea {
+                font-size: 0.8125rem;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased overflow-x-hidden">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-3.5 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-950/50">
+                    <i class="fa-solid fa-clapperboard text-white text-base sm:text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">Affiliate Video Studio</h1>
+                    <p class="text-[11px] font-medium text-emerald-400 truncate">FIRMAN GoStudio &bull; Prompt &amp; Voiceover Generator (9:16)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-semibold text-slate-300">
+                    <i class="fa-solid fa-bolt text-amber-400 mr-1"></i> Mode Cepat Lokal
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-4 sm:space-y-6">
+
+        <!-- Intro Banner -->
+        <section class="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-emerald-950/40 border border-slate-800 p-4 sm:p-5">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Generator <span class="text-white font-semibold">Prompt Video AI</span> &amp; <span class="text-white font-semibold">Naskah Voiceover Bahasa Indonesia</span> khusus konten affiliate (9:16). Sesuaikan kategori produk, keunggulan utama, variasi hook penjualan, alur video viral, hingga jumlah &amp; durasi scene secara otomatis—menghasilkan prompt bersih tanpa ikon atau animasi tambahan yang siap dipakai di berbagai marketplace.
+            </p>
+        </section>
+
+        <!-- Form Card -->
+        <section class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-6 shadow-xl">
+            <form id="generator-form" class="space-y-5">
+
+                <!-- Header Form + Actions -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-box-open text-emerald-400"></i>
+                            Detail Produk &amp; Gaya Video
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Isian tersimpan otomatis. Gunakan tombol Reset atau Riwayat di samping.</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto">
+                        <button type="button" onclick="saveCurrentToHistory()"
+                            class="px-3 py-2 sm:py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs sm:text-[11px] font-semibold text-emerald-300 transition flex items-center justify-center">
+                            <i class="fa-solid fa-bookmark mr-1.5"></i>Simpan Riwayat
+                        </button>
+                        <button type="button" onclick="resetForm()"
+                            class="px-3 py-2 sm:py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-500/40 text-xs sm:text-[11px] font-semibold text-slate-200 hover:text-rose-300 transition flex items-center justify-center">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i>Reset Form
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Input Utama -->
+                <!-- Navigasi Tab Langkah -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-1.5 rounded-xl bg-slate-950 border border-slate-800" role="tablist">
+                    <button type="button" data-tab="1" onclick="switchFormTab(1)"
+                        class="tab-btn active-tab px-2.5 py-2.5 sm:py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-emerald-500 text-slate-950 shadow">
+                        <span class="w-4 h-4 rounded-full bg-slate-950/20 flex items-center justify-center text-[10px]">1</span>
+                        <span>Info Produk</span>
+                    </button>
+                    <button type="button" data-tab="2" onclick="switchFormTab(2)"
+                        class="tab-btn px-2.5 py-2.5 sm:py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/80">
+                        <span class="w-4 h-4 rounded-full bg-slate-800 flex items-center justify-center text-[10px]">2</span>
+                        <span>Konsep &amp; Alur</span>
+                    </button>
+                    <button type="button" data-tab="3" onclick="switchFormTab(3)"
+                        class="tab-btn px-2.5 py-2.5 sm:py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/80">
+                        <span class="w-4 h-4 rounded-full bg-slate-800 flex items-center justify-center text-[10px]">3</span>
+                        <span>Visual &amp; Lokasi</span>
+                    </button>
+                    <button type="button" data-tab="4" onclick="switchFormTab(4)"
+                        class="tab-btn px-2.5 py-2.5 sm:py-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-slate-400 hover:text-white hover:bg-slate-800/80">
+                        <span class="w-4 h-4 rounded-full bg-slate-800 flex items-center justify-center text-[10px]">4</span>
+                        <span>Scene &amp; Durasi</span>
+                    </button>
+                </div>
+
+                <!-- TAB 1: Info Produk -->
+                <div id="tab-panel-1" class="tab-panel space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Nama Produk -->
+                        <div>
+                            <label for="product-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Nama Produk *</label>
+                            <input id="product-name" type="text" required placeholder="Contoh: Gamis Crinkle Airflow Premium"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white placeholder-slate-500 outline-none transition">
+                        </div>
+
+                        <!-- Kategori Produk -->
+                        <div>
+                            <label for="product-category" class="block text-xs font-semibold text-slate-300 mb-1.5">Kategori Produk</label>
+                            <select id="product-category"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white outline-none transition">
+                                <option value="Fashion & Pakaian">Fashion &amp; Pakaian</option>
+                                <option value="Sepatu & Sandal">Sepatu &amp; Sandal</option>
+                                <option value="Tas & Dompet">Tas &amp; Dompet</option>
+                                <option value="Skincare & Kosmetik">Skincare &amp; Kosmetik</option>
+                                <option value="Elektronik & Gadget">Elektronik &amp; Gadget</option>
+                                <option value="Rumah Tangga & Dapur">Rumah Tangga &amp; Dapur</option>
+                                <option value="Makanan & Minuman">Makanan &amp; Minuman</option>
+                                <option value="Aksesoris & Perhiasan">Aksesoris &amp; Perhiasan</option>
+                            </select>
+                        </div>
+
+                        <!-- Keunggulan Utama -->
+                        <div class="md:col-span-2">
+                            <label for="product-benefits" class="block text-xs font-semibold text-slate-300 mb-1.5">Keunggulan Utama / Poin Jual</label>
+                            <textarea id="product-benefits" rows="2" placeholder="Contoh: Bahan adem jatuh tidak menerawang, busui friendly, jahitan rapi, harga terjangkau"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white placeholder-slate-500 outline-none transition resize-y"></textarea>
+                            <div class="mt-2 space-y-1">
+                                <p class="text-[10px] font-medium text-slate-400">Klik untuk menambahkan usulan cepat (bisa pilih lebih dari satu):</p>
+                                <div id="benefit-chips" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- Target Audiens -->
+                        <div class="md:col-span-2">
+                            <label for="target-audience" class="block text-xs font-semibold text-slate-300 mb-1.5">Target Audiens</label>
+                            <input id="target-audience" type="text" placeholder="Contoh: Ibu muda, wanita karier, mahasiswa"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white placeholder-slate-500 outline-none transition">
+                            <div class="mt-2 space-y-1">
+                                <p class="text-[10px] font-medium text-slate-400">Pilihan cepat target audiens (bisa pilih beberapa):</p>
+                                <div id="audience-chips" class="flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="switchFormTab(2)"
+                            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition flex items-center gap-1.5">
+                            Lanjut: Konsep &amp; Alur <i class="fa-solid fa-arrow-right text-emerald-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Konsep & Alur -->
+                <div id="tab-panel-2" class="tab-panel hidden space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Variasi Ide Promosi / Hook -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="promo-angle" class="text-xs font-semibold text-slate-300">Variasi Ide Promosi (Hook)</label>
+                                <button type="button" onclick="randomizePromoAngle()"
+                                    class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
+                                    <i class="fa-solid fa-shuffle"></i> Acak
+                                </button>
+                            </div>
+                            <select id="promo-angle"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white outline-none transition">
+                                <option value="jujurly">1. Jujurly / Review Blak-blakan</option>
+                                <option value="problem_solution">2. Problem &rarr; Solution</option>
+                                <option value="asmr">3. ASMR Pembuka Estetik</option>
+                                <option value="fomo">4. FOMO / Promo Terbatas</option>
+                                <option value="pov">5. POV / Cerita Singkat</option>
+                                <option value="challenge">6. Tes Ekstrem / Pembuktian</option>
+                                <option value="hadiah">7. Rekomendasi Kado Mewah</option>
+                                <option value="banjar">8. Lokal &amp; Akrab (Banjar)</option>
+                                <option value="listicle">9. 3 Alasan Wajib Punya</option>
+                                <option value="unboxing">10. Bongkar Isi / First Look</option>
+                                <option value="jangan_beli">11. Jangan Beli Sebelum Tahu Ini</option>
+                                <option value="banding_harga">12. Bandingin Mahal vs Hemat</option>
+                                <option value="baru_tahu">13. Kenapa Baru Tahu Sekarang?!</option>
+                                <option value="pengalaman_nyata">14. Pengalaman Nyata Pemakaian</option>
+                                <option value="stok_menipis">15. Stok Menipis / Restock Terbatas</option>
+                            </select>
+                        </div>
+
+                        <!-- Variasi Alur Video (Viral) -->
+                        <div>
+                            <label for="video-flow" class="block text-xs font-semibold text-slate-300 mb-1.5">Variasi Alur Video (Viral)</label>
+                            <select id="video-flow"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white outline-none transition">
+                                <optgroup label="Gaya Model &amp; Tren Viral">
+                                    <option value="berjalan_berputar_360">Model Berjalan &amp; Berputar 360&deg; (Depan, Belakang, Kanan &amp; Kiri) &rarr; CTA</option>
+                                    <option value="berjalan_model_joget">Model Berjalan Percaya Diri &amp; Gerakan Santai &rarr; CTA</option>
+                                    <option value="joget_viral_cta">Gerakan Tren Viral Singkat &amp; Pamer Produk &rarr; CTA</option>
+                                    <option value="transisi_outfit">Transisi Cepat (Snap Change) &amp; Detail Produk &rarr; CTA</option>
+                                    <option value="mirror_check">Mirror Check / OOTD Cepat &rarr; CTA</option>
+                                </optgroup>
+                                <optgroup label="Alur Cerita &amp; Review Konversi">
+                                    <option value="natural_unboxing">Momen Natural / Unboxing &rarr; Pemakaian &rarr; CTA</option>
+                                    <option value="spill_rahasia">Spill Rahasia / Bisik-Bisik &rarr; Demo &rarr; CTA</option>
+                                    <option value="first_impression">Reaksi Pertama (First Impression) &rarr; Detail &rarr; CTA</option>
+                                    <option value="day_in_life">Day in My Life (Vlog Mini) &rarr; Pemakaian &rarr; CTA</option>
+                                    <option value="qa_komentar">Q&amp;A / Jawab Komentar Pembeli &rarr; Bukti &rarr; CTA</option>
+                                </optgroup>
+                                <optgroup label="Fokus Per Babak">
+                                    <option value="closeup_detail">Close-Up Detail Bahan/Tekstur &rarr; Pemakaian &rarr; CTA</option>
+                                    <option value="before_after">Perbandingan Sebelum &amp; Sesudah &rarr; CTA</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <!-- Gaya Bahasa & Mood -->
+                        <div>
+                            <label for="tone-style" class="block text-xs font-semibold text-slate-300 mb-1.5">Gaya Bahasa &amp; Mood</label>
+                            <select id="tone-style"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white outline-none transition">
+                                <option value="Santai, akrab, seperti rekomendasi teman">Santai &amp; Akrab (Rekomendasi Teman)</option>
+                                <option value="Energik, antusias, persuasif cepat">Energik &amp; Antusias (Cepat)</option>
+                                <option value="Elegan, lembut, estetik & meyakinkan">Elegan, Lembut &amp; Estetik</option>
+                                <option value="Jujur, blak-blakan, langsung ke inti">Jujur &amp; Blak-blakan</option>
+                                <option value="Bahasa Banjar santai & akrab">Bahasa Banjar Santai &amp; Akrab</option>
+                            </select>
+                        </div>
+
+                        <!-- Gaya Kalimat CTA -->
+                        <div>
+                            <label for="cta-style" class="block text-xs font-semibold text-slate-300 mb-1.5">Gaya Kalimat CTA (Akhir Video)</label>
+                            <select id="cta-style"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white outline-none transition">
+                                <option value="urgency">Urgency / Stok Terbatas</option>
+                                <option value="jujur">Rekomendasi Jujur &amp; Santai</option>
+                                <option value="hemat">Promo / Harga Hemat &amp; Gratis Ongkir</option>
+                                <option value="social_proof">Social Proof / Banyak yang Suka</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" onclick="switchFormTab(1)"
+                            class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-left"></i> Info Produk
+                        </button>
+                        <button type="button" onclick="switchFormTab(3)"
+                            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition flex items-center gap-1.5">
+                            Lanjut: Visual &amp; Lokasi <i class="fa-solid fa-arrow-right text-emerald-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Visual & Lokasi -->
+                <div id="tab-panel-3" class="tab-panel hidden space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Model & Pengisi Suara -->
+                        <div class="md:col-span-2">
+                            <label for="model-style" class="block text-xs font-semibold text-slate-300 mb-1.5">Tampilan Model &amp; Suara</label>
+                            <select id="model-style"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white outline-none transition">
+                                <option value="Wanita Indonesia berhijab syar'i ramah, suara wanita hangat">Wanita Berhijab Syar'i (Suara Wanita)</option>
+                                <option value="Wanita Indonesia modern berhijab, suara wanita ceria">Wanita Berhijab Modern (Suara Wanita)</option>
+                                <option value="Wanita Indonesia non-hijab rapi, suara wanita natural">Wanita Non-Hijab (Suara Wanita)</option>
+                                <option value="Pria Indonesia rapi kasual, suara pria meyakinkan">Pria Kasual (Suara Pria)</option>
+                                <option value="Hanya tangan / POV tanpa wajah, suara voiceover netral">POV Tangan / Tanpa Wajah</option>
+                            </select>
+                        </div>
+
+                        <!-- Lokasi / Latar Belakang -->
+                        <div>
+                            <label for="location-style" class="block text-xs font-semibold text-slate-300 mb-1.5">Lokasi / Latar Belakang</label>
+                            <select id="location-style"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white outline-none transition">
+                                <option value="auto">&#10024; Otomatis (Sesuai Saran Kategori Produk)</option>
+                                <option value="Kamar tidur aesthetic minimalis dengan cermin besar">Kamar Aesthetic Minimalis</option>
+                                <option value="Ruang tamu modern cerah dengan sofa netral">Ruang Tamu Modern Cerah</option>
+                                <option value="Teras rumah tropis bersih dengan tanaman hijau">Teras Rumah / Outdoor Tropis</option>
+                                <option value="Kafe estetik outdoor dengan meja kayu">Kafe Estetik</option>
+                                <option value="Studio foto polos modern dengan backdrop bersih">Studio Foto Bersih</option>
+                                <option value="Dapur modern bersih & rapi">Dapur Modern Bersih</option>
+                                <option value="Meja kerja minimalis aesthetic">Meja Kerja Minimalis</option>
+                                <option value="Meja rias estetis dengan cermin lampu">Meja Rias Aesthetic</option>
+                                <option value="Jalanan kota / trotoar bersih modern">Jalanan Kota Modern</option>
+                                <option value="Taman hijau cerah di pagi hari">Taman Hijau Pagi Hari</option>
+                                <option value="Butik / lorong mall mewah">Butik / Mall Mewah</option>
+                                <option value="Balkon apartemen dengan pemandangan kota">Balkon Apartemen</option>
+                                <option value="Kamar mandi modern bernuansa spa">Kamar Mandi Bernuansa Spa</option>
+                                <option value="Halaman belakang rumah yang rapi">Halaman Belakang Rumah</option>
+                                <option value="Ruang makan hangat bernuansa kayu">Ruang Makan Kayu</option>
+                            </select>
+                        </div>
+
+                        <!-- Pencahayaan Visual -->
+                        <div>
+                            <label for="lighting-style" class="block text-xs font-semibold text-slate-300 mb-1.5">Pencahayaan Visual</label>
+                            <select id="lighting-style"
+                                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 px-3.5 py-2.5 text-white outline-none transition">
+                                <option value="auto">&#10024; Otomatis (Sesuai Saran Kategori Produk)</option>
+                                <option value="Cahaya natural matahari pagi dari jendela">Cahaya Natural Jendela Pagi</option>
+                                <option value="Golden hour sore hari yang hangat dan sinematik">Golden Hour Hangat</option>
+                                <option value="Pencahayaan studio softbox terang dan merata">Studio Softbox Terang</option>
+                                <option value="High-key clean bright lighting tanpa bayangan keras">Terang Bersih (High-Key)</option>
+                                <option value="Warm cozy ambient lighting yang estetik">Warm &amp; Cozy Estetik</option>
+                                <option value="Overcast daylight lembut dan warna akurat">Overcast Daylight (Warna Akurat)</option>
+                                <option value="Natural outdoor bright sunlight cerah">Outdoor Matahari Cerah</option>
+                                <option value="Ring light lembut fokus ke wajah & produk">Ring Light Lembut</option>
+                                <option value="Cinematic side lighting dengan depth lembut">Sinematik Lembut</option>
+                                <option value="Lampu kamar hangat sore menjelang malam">Lampu Hangat Sore</option>
+                                <option value="Diffused luxury boutique lighting">Pencahayaan Butik Mewah</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <button type="button" onclick="switchFormTab(2)"
+                            class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-left"></i> Konsep &amp; Alur
+                        </button>
+                        <button type="button" onclick="switchFormTab(4)"
+                            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition flex items-center gap-1.5">
+                            Lanjut: Scene &amp; Durasi <i class="fa-solid fa-arrow-right text-emerald-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Scene & Durasi -->
+                <div id="tab-panel-4" class="tab-panel hidden space-y-4">
+                    <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <label for="scene-count" class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-sliders text-emerald-400"></i>
+                                Jumlah Scene &amp; Durasi per Scene
+                            </label>
+                            <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto">
+                                <select id="scene-count" onchange="renderDurationInputs(); saveLastFormState();"
+                                    class="flex-1 sm:flex-none rounded-lg bg-slate-900 border border-slate-700 focus:border-emerald-500 px-2.5 py-2 sm:py-1.5 text-xs text-white outline-none transition">
+                                    <option value="1">1 Scene (Singkat)</option>
+                                    <option value="2">2 Scene</option>
+                                    <option value="3" selected>3 Scene (Standar)</option>
+                                    <option value="4">4 Scene</option>
+                                    <option value="5">5 Scene (Lengkap)</option>
+                                </select>
+                                <span id="total-duration-badge" class="shrink-0 px-2.5 py-2 sm:py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold text-emerald-300">
+                                    Total: 20 dtk
+                                </span>
+                            </div>
+                        </div>
+                        <div id="scene-durations-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+                            <!-- Diisi otomatis oleh JS -->
+                        </div>
+                    </div>
+                    <div class="flex justify-start">
+                        <button type="button" onclick="switchFormTab(3)"
+                            class="px-4 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-left"></i> Visual &amp; Lokasi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button type="submit"
+                        class="w-full py-3.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-lg shadow-emerald-950/50 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        Generate Prompt &amp; Voiceover
+                    </button>
+                    <button type="button" onclick="generateAll10Ideas()"
+                        class="w-full py-3.5 sm:py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-slate-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-layer-group text-amber-400"></i>
+                        Generate Semua 10 Variasi Ide
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Hasil Prompt Utama -->
+        <section id="result-section" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-film text-emerald-400"></i>
+                        Hasil Prompt &amp; Voiceover per Scene
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Siap disalin ke Google Flow, Veo, Kling, atau Runway.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                    <span id="result-badge" class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-[11px] font-semibold text-slate-300">
+                        Siap diisi
+                    </span>
+                    <button type="button" onclick="copyVoiceoverOnly()"
+                        class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-semibold text-amber-300 transition flex items-center justify-center">
+                        <i class="fa-solid fa-microphone mr-1.5"></i>Copy VO
+                    </button>
+                    <button type="button" onclick="copyMasterPrompt()"
+                        class="flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-300 transition flex items-center justify-center">
+                        <i class="fa-solid fa-copy mr-1.5"></i>Copy Master
+                    </button>
+                </div>
+            </div>
+
+            <div id="scenes-output" class="space-y-3">
+                <div class="rounded-xl bg-slate-950/60 border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">
+                    Isi nama produk di atas lalu klik <span class="text-emerald-400 font-semibold">Generate Prompt &amp; Voiceover</span> untuk melihat hasilnya di sini.
+                </div>
+            </div>
+
+            <!-- Paket Konversi Siap Upload -->
+            <div id="upload-kit-section" class="hidden pt-3 border-t border-slate-800 space-y-3">
+                <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-rocket text-amber-400"></i>
+                    Paket Konversi Siap Upload
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Caption & Hashtag -->
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-emerald-400">Caption SEO &amp; Hashtag Viral</span>
+                            <button type="button" onclick="copyCaptionText()"
+                                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition">
+                                <i class="fa-solid fa-copy mr-1"></i>Copy
+                            </button>
+                        </div>
+                        <p id="caption-output" class="text-xs text-slate-300 whitespace-pre-line leading-relaxed break-words"></p>
+                    </div>
+                    <!-- Rekomendasi Thumbnail & Audio -->
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-3">
+                        <div>
+                            <span class="text-xs font-semibold text-amber-400 block mb-1.5">Rekomendasi Teks Thumbnail / Cover (Klik untuk Copy)</span>
+                            <div id="thumbnail-suggestions" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                        <div class="border-t border-slate-800 pt-2.5 text-xs text-slate-300 space-y-1">
+                            <p><strong class="text-white">Audio/Musik:</strong> <span id="audio-suggestion"></span></p>
+                            <p><strong class="text-white">Jam Posting:</strong> <span id="posting-time-suggestion"></span></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Prompt AI Thumbnail / Cover Video -->
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-emerald-400">Prompt AI Thumbnail / Cover Video (9:16)</span>
+                        <button type="button" onclick="copyThumbnailPrompt()"
+                            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition">
+                            <i class="fa-solid fa-copy mr-1"></i>Copy Prompt
+                        </button>
+                    </div>
+                    <p id="thumbnail-prompt-output" class="text-xs text-slate-300 leading-relaxed break-words bg-slate-900/90 border border-slate-800 rounded-lg p-3"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hasil 10 Variasi Ide -->
+        <section id="all-ideas-section" class="hidden rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-amber-400"></i>
+                        10 Variasi Ide Promosi Sekaligus
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Pilih sudut pandang terbaik untuk pengujian A/B.</p>
+                </div>
+            </div>
+            <div id="all-ideas-output" class="space-y-4"></div>
+        </section>
+
+        <!-- Riwayat Produk -->
+        <section id="history-section" class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 sm:p-6 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-slate-400"></i>
+                    Riwayat Produk Tersimpan
+                </h3>
+                <button type="button" onclick="clearHistory()" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">
+                    Hapus Semua
+                </button>
+            </div>
+            <div id="history-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-[11px] text-slate-500">
+        Affiliate Video Studio &bull; FIRMAN GoStudio &bull; Berjalan 100% di Browser Anda
+    </footer>
+
+    <script>
+        const STORAGE_KEY_FORM = 'avs_last_form_v2';
+        const STORAGE_KEY_HISTORY = 'avs_history_v2';
+
+        let currentMasterPrompt = '';
+        let currentVoiceoverText = '';
+        let currentCaptionText = '';
+        let currentThumbnailPrompt = '';
+
+        const benefitPresets = {
+            'Fashion & Pakaian': [
+                'Bahan adem & jatuh', 'Tidak menerawang', 'Jahitan rapi standar butik',
+                'Busui & wudhu friendly', 'Nyaman dipakai seharian', 'Model kekinian & elegan',
+                'Tidak mudah kusut', 'Harga terjangkau'
+            ],
+            'Sepatu & Sandal': [
+                'Sol empuk & anti-slip', 'Ringan dipakai jalan jauh', 'Tidak bikin kaki lecet',
+                'Desain stylish & rapi', 'Awet & kuat', 'Cocok untuk harian & kerja'
+            ],
+            'Tas & Dompet': [
+                'Muat banyak barang', 'Bahan tebal & awet', 'Anti air / tahan percikan',
+                'Resleting halus & kuat', 'Model mewah & elegan', 'Ringan & nyaman dipakai'
+            ],
+            'Skincare & Kosmetik': [
+                'Ringan & cepat meresap', 'Tidak lengket di kulit', 'Aman untuk kulit sensitif',
+                'Mencerahkan & melembapkan', 'Sudah BPOM', 'Tahan lama seharian'
+            ],
+            'Elektronik & Gadget': [
+                'Baterai awet tahan lama', 'Suara jernih & kencang', 'Praktis & portabel',
+                'Pengisian daya cepat', 'Kualitas build kokoh', 'Bergaransi resmi'
+            ],
+            'Rumah Tangga & Dapur': [
+                'Praktis hemat waktu', 'Bahan tebal & food grade', 'Mudah dibersihkan',
+                'Hemat listrik', 'Tahan lama & awet', 'Desain minimalis rapi'
+            ],
+            'Makanan & Minuman': [
+                'Rasa enak & nagih', 'Porsi melimpah', 'Kemasan higienis & aman',
+                'Cocok buat stok di rumah', 'Tanpa pengawet berlebih', 'Halal & berkualitas'
+            ],
+            'Aksesoris & Perhiasan': [
+                'Desain elegan & mewah', 'Tidak mudah pudar/karat', 'Ringan & nyaman',
+                'Cocok untuk hadiah', 'Detail rapi & berkilau', 'Harga ramah di kantong'
+            ]
+        };
+
+        const audienceOptions = [
+            'Ibu muda', 'Ibu rumah tangga', 'Wanita karier', 'Hijabers',
+            'Mahasiswa & pelajar', 'Gen Z & milenial', 'Pekerja kantoran',
+            'Pemburu diskon & promo', 'Pengantin / kado keluarga',
+            'Pria aktif & kasual', 'Pecinta skincare & kecantikan', 'Traveler & pekerja lapangan'
+        ];
+
+        const promoAngles = {
+            jujurly: {
+                title: 'Jujurly / Review Blak-blakan',
+                hook: (p) => `Awalnya nggak ekspektasi tinggi sama ${p}, tapi setelah dicoba sendiri ternyata...`
+            },
+            problem_solution: {
+                title: 'Problem → Solution',
+                hook: (p) => `Masih sering ribet sama masalah harian? Ini solusinya: ${p}!`
+            },
+            asmr: {
+                title: 'ASMR Pembuka Estetik',
+                hook: (p) => `Dengerin detail dan tekstur ${p} ini, bikin betah ngelihatnya.`
+            },
+            fomo: {
+                title: 'FOMO / Promo Terbatas',
+                hook: (p) => `Jangan sampai kehabisan! ${p} lagi banyak diburu hari ini.`
+            },
+            pov: {
+                title: 'POV / Cerita Singkat',
+                hook: (p) => `POV: Iseng checkout ${p}, eh malah jadi andalan tiap hari.`
+            },
+            challenge: {
+                title: 'Tes Ekstrem / Pembuktian',
+                hook: (p) => `Katanya ${p} beneran sebagus itu? Yuk kita buktikan langsung!`
+            },
+            hadiah: {
+                title: 'Rekomendasi Kado Mewah',
+                hook: (p) => `Bingung cari kado yang kelihatan mewah tapi tetap ramah di kantong? Coba ${p}.`
+            },
+            banjar: {
+                title: 'Lokal & Akrab (Banjar)',
+                hook: (p) => `Nah, akhirnya ${p} yang dicari-cari ada jua, bujuran nyaman dipakai!`
+            },
+            listicle: {
+                title: '3 Alasan Wajib Punya',
+                hook: (p) => `Ini alasan kenapa ${p} wajib banget masuk wishlist kamu.`
+            },
+            unboxing: {
+                title: 'Bongkar Isi / First Look',
+                hook: (p) => `Pertama kali buka paket ${p}, langsung kelihatan rapi dan niat.`
+            },
+            jangan_beli: {
+                title: 'Jangan Beli Sebelum Tahu Ini',
+                hook: (p) => `Sebelum checkout ${p}, wajib banget tahu poin penting ini dulu.`
+            },
+            banding_harga: {
+                title: 'Bandingin Mahal vs Hemat',
+                hook: (p) => `Nggak perlu mahal buat dapat kualitas kayak ${p} ini.`
+            },
+            baru_tahu: {
+                title: 'Kenapa Baru Tahu Sekarang?!',
+                hook: (p) => `Serius, kenapa baru tahu ada ${p} sebagus ini sekarang?!`
+            },
+            pengalaman_nyata: {
+                title: 'Pengalaman Nyata Pemakaian',
+                hook: (p) => `Setelah dipakai beberapa hari, ini review jujurku soal ${p}.`
+            },
+            stok_menipis: {
+                title: 'Stok Menipis / Restock Terbatas',
+                hook: (p) => `Restock ${p} kali ini cepet banget habisnya, mending gercep.`
+            }
+        };
+
+        const videoFlows = {
+            berjalan_berputar_360: {
+                title: 'Model Berjalan & Berputar 360° → CTA',
+                scenes: [
+                    'Model berjalan santai ke arah kamera sambil memperlihatkan tampilan depan produk',
+                    'Model berputar perlahan 360 derajat memperlihatkan sisi kanan, belakang, dan kiri produk',
+                    'Model berhenti menghadap kamera dengan senyum ramah dan gestur meyakinkan'
+                ]
+            },
+            berjalan_model_joget: {
+                title: 'Model Berjalan Percaya Diri & Gerakan Santai → CTA',
+                scenes: [
+                    'Model melangkah penuh percaya diri dengan gerakan bahu yang santai',
+                    'Transisi gerak menyorot kesesuaian produk saat bergerak aktif',
+                    'Pose penutup ceria menghadap kamera'
+                ]
+            },
+            joget_viral_cta: {
+                title: 'Gerakan Tren Viral Singkat & Pamer Produk → CTA',
+                scenes: [
+                    'Gerakan ritmis singkat mengikuti tempo video sambil menampilkan produk',
+                    'Sudut kamera lebih dekat memperlihatkan detail utama produk',
+                    'Gerakan penutup singkat dengan ekspresi antusias'
+                ]
+            },
+            transisi_outfit: {
+                title: 'Transisi Cepat (Snap Change) & Detail → CTA',
+                scenes: [
+                    'Momen awal sebelum produk terpasang/terpakai dengan gerakan tangan cepat',
+                    'Hasil transisi mulus memperlihatkan produk terpakai rapi dan jelas',
+                    'Shot akhir menonjolkan keseluruhan tampilan produk'
+                ]
+            },
+            mirror_check: {
+                title: 'Mirror Check / OOTD Cepat → CTA',
+                scenes: [
+                    'Pengecekan tampilan di depan cermin besar dengan gerakan natural',
+                    'Geser sudut pandang memperlihatkan detail dan proporsi produk',
+                    'Senyum akhir meyakinkan ke arah kamera'
+                ]
+            },
+            natural_unboxing: {
+                title: 'Unboxing Natural → Pemakaian → CTA',
+                scenes: [
+                    'Membuka kemasan atau segel produk secara rapi dan natural',
+                    'Memakai atau mendemonstrasikan fungsi utama produk',
+                    'Ekspresi puas menutup video dengan jelas'
+                ]
+            },
+            spill_rahasia: {
+                title: 'Spill Rahasia / Bisik-Bisik → CTA',
+                scenes: ['Model mendekat ke kamera dengan ekspresi antusias seolah berbagi rahasia', 'Menunjukkan detail produk dan keunggulan utamanya secara jelas', 'Menutup dengan rekomendasi hangat menghadap kamera']
+            },
+            first_impression: {
+                title: 'Reaksi Pertama → Detail → CTA',
+                scenes: ['Ekspresi kagum natural saat pertama kali melihat atau mencoba produk', 'Sorotan dekat kualitas bahan, bentuk, dan fungsi produk', 'Tampilan akhir puas dan meyakinkan']
+            },
+            day_in_life: {
+                title: 'Day in My Life (Vlog Mini) → CTA',
+                scenes: ['Aktivitas harian natural menggunakan produk', 'Potongan detail produk tetap nyaman dan estetik dipakai seharian', 'Momen penutup santai merekomendasikan produk']
+            },
+            qa_komentar: {
+                title: 'Q&A Pembeli → Bukti → CTA',
+                scenes: ['Model menyapa santai seolah menjawab pertanyaan penonton', 'Demonstrasi langsung membuktikan kualitas produk yang ditanyakan', 'Ekspresi yakin mengajak penonton segera mencoba']
+            },
+            closeup_detail: {
+                title: 'Close-Up Detail → Pemakaian → CTA',
+                scenes: ['Shot makro/close-up tekstur, bahan, dan detail pengerjaan produk', 'Tampilan medium saat produk dipakai secara nyata', 'Shot penutup rapi dan meyakinkan']
+            },
+            before_after: {
+                title: 'Sebelum & Sesudah → CTA',
+                scenes: ['Situasi awal sebelum menggunakan produk', 'Momen penggunaan produk yang cepat dan praktis', 'Hasil akhir rapi dan memuaskan setelah memakai produk']
+            }
+        };
+
+        const ctaTemplates = {
+            urgency: (p) => `Mumpung stok dan promonya masih ada, langsung cek ${p} ini sekarang sebelum kehabisan!`,
+            jujur: (p) => `Menurutku ini layak banget buat dicoba. Kalau mau samaan ${p}, langsung cek tautannya ya!`,
+            hemat: (p) => `Harganya lagi hemat banget dan ada promo menarik. Yuk amankan ${p} ini sekarang juga!`,
+            social_proof: (p) => `Banyak banget yang udah cocok pakai ${p} ini. Sekarang giliran kamu cobain sendiri!`
+        };
+
+        function getAutoVisualSetting(category) {
+            const presets = {
+                'Fashion & Pakaian': {
+                    location: 'Kamar tidur aesthetic minimalis atau teras rumah modern dengan cermin besar',
+                    lighting: 'Cahaya natural matahari pagi dari jendela yang lembut dan akurat menampilkan warna kain'
+                },
+                'Sepatu & Sandal': {
+                    location: 'Jalanan kota bersih modern atau teras kayu estetik',
+                    lighting: 'Natural outdoor daylight cerah dengan bayangan lembut'
+                },
+                'Tas & Dompet': {
+                    location: 'Kafe estetik outdoor dengan nuansa hangat dan rapi',
+                    lighting: 'Golden hour sore hari yang hangat dan sinematik'
+                },
+                'Skincare & Kosmetik': {
+                    location: 'Meja rias minimalis aesthetic bernuansa bersih',
+                    lighting: 'High-key clean bright lighting tanpa bayangan keras'
+                },
+                'Elektronik & Gadget': {
+                    location: 'Meja kerja minimalis modern dan rapi',
+                    lighting: 'Pencahayaan studio softbox terang dan merata'
+                },
+                'Rumah Tangga & Dapur': {
+                    location: 'Dapur modern bersih & ruang tamu rapi',
+                    lighting: 'Cahaya natural terang dan merata'
+                },
+                'Makanan & Minuman': {
+                    location: 'Ruang makan hangat bernuansa kayu',
+                    lighting: 'Warm cozy ambient lighting yang menggugah selera'
+                },
+                'Aksesoris & Perhiasan': {
+                    location: 'Studio foto polos mewah dengan latar lembut',
+                    lighting: 'Diffused luxury boutique lighting yang menonjolkan kilau'
+                }
+            };
+            return presets[category] || presets['Fashion & Pakaian'];
+        }
+
+        function getCategoryActionInstruction(category, productName) {
+            if (category === 'Fashion & Pakaian') {
+                return `Model MEMAKAI "${productName}" langsung di tubuh dengan rapi. JANGAN memegang botol, kosmetik, atau barang lain di tangan.`;
+            }
+            if (category === 'Sepatu & Sandal') {
+                return `Model MEMAKAI "${productName}" langsung di kaki. Fokus kamera menyorot kaki dan keseluruhan tampilan. Jangan memegang produk kategori lain.`;
+            }
+            if (category === 'Tas & Dompet') {
+                return `Model MENENTENG atau MENYANDANG "${productName}" secara natural sesuai fungsinya. Jangan menampilkan kosmetik atau barang lain.`;
+            }
+            if (category === 'Aksesoris & Perhiasan') {
+                return `Model MEMAKAI "${productName}" secara langsung dan elegan. Jangan memegang produk yang tidak relevan.`;
+            }
+            return `Model menampilkan dan menggunakan "${productName}" secara natural sesuai fungsi aslinya. Pastikan HANYA "${productName}" yang menjadi fokus utama.`;
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const color = type === 'error' ? 'bg-rose-600 border-rose-500' : 'bg-emerald-600 border-emerald-500';
+            el.className = `${color} border text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg pointer-events-auto transition-opacity duration-300`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 2400);
+        }
+
+        function copyTextSafe(text, successMsg = 'Berhasil disalin!') {
+            if (!text) return showToast('Belum ada teks untuk disalin.', 'error');
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('Gagal menyalin teks.', 'error');
+            }
+            ta.remove();
+        }
+
+        function renderDurationInputs() {
+            const count = parseInt(document.getElementById('scene-count').value, 10) || 3;
+            const container = document.getElementById('scene-durations-container');
+            const existing = Array.from(container.querySelectorAll('input')).map(i => parseInt(i.value, 10) || 6);
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const defaultDur = existing[i] || (i === 0 ? 6 : i === count - 1 ? 6 : 8);
+                const wrapper = document.createElement('div');
+                wrapper.className = 'rounded-lg bg-slate-900 border border-slate-800 px-2.5 py-2 flex items-center justify-between gap-2';
+                wrapper.innerHTML = `
+                    <span class="text-[11px] font-semibold text-slate-400">Scene ${i + 1}</span>
+                    <div class="flex items-center gap-1">
+                        <input type="number" min="3" max="15" value="${defaultDur}" onchange="updateTotalDuration(); saveLastFormState();"
+                            class="w-12 rounded bg-slate-950 border border-slate-700 px-1.5 py-1 text-center text-xs text-white outline-none">
+                        <span class="text-[10px] text-slate-500">dtk</span>
+                    </div>
+                `;
+                container.appendChild(wrapper);
+            }
+            updateTotalDuration();
+        }
+
+        function getDurations() {
+            return Array.from(document.querySelectorAll('#scene-durations-container input')).map(i => parseInt(i.value, 10) || 6);
+        }
+
+        function updateTotalDuration() {
+            const total = getDurations().reduce((a, b) => a + b, 0);
+            document.getElementById('total-duration-badge').textContent = `Total: ${total} dtk`;
+        }
+
+        function getFormData() {
+            const category = document.getElementById('product-category').value;
+            const rawLoc = document.getElementById('location-style').value;
+            const rawLight = document.getElementById('lighting-style').value;
+            const autoSet = getAutoVisualSetting(category);
+            return {
+                name: document.getElementById('product-name').value.trim(),
+                category,
+                benefits: document.getElementById('product-benefits').value.trim() || 'kualitas premium, nyaman digunakan, harga terjangkau',
+                audience: document.getElementById('target-audience').value.trim() || 'pengguna aktif yang mengutamakan kualitas',
+                tone: document.getElementById('tone-style').value,
+                angleKey: document.getElementById('promo-angle').value,
+                flowKey: document.getElementById('video-flow').value,
+                ctaKey: document.getElementById('cta-style').value,
+                model: document.getElementById('model-style').value,
+                location: rawLoc === 'auto' ? autoSet.location : rawLoc,
+                lighting: rawLight === 'auto' ? autoSet.lighting : rawLight,
+                sceneCount: parseInt(document.getElementById('scene-count').value, 10) || 3,
+                durations: getDurations()
+            };
+        }
+
+        function buildIdeaData(data, angleOverrideKey = null) {
+            const angleKey = angleOverrideKey || data.angleKey;
+            const angle = promoAngles[angleKey] || promoAngles.jujurly;
+            const flow = videoFlows[data.flowKey] || videoFlows.berjalan_berputar_360;
+            const ctaText = (ctaTemplates[data.ctaKey] || ctaTemplates.urgency)(data.name);
+            const catRule = getCategoryActionInstruction(data.category, data.name);
+
+            const scripts = [];
+            for (let i = 0; i < data.sceneCount; i++) {
+                const dur = data.durations[i] || 6;
+                const isFirst = i === 0;
+                const isLast = i === data.sceneCount - 1;
+                const visualBase = flow.scenes[Math.min(i, flow.scenes.length - 1)];
+
+                let vo = '';
+                if (data.sceneCount === 1) {
+                    vo = `${angle.hook(data.name)} Keunggulannya: ${data.benefits}. ${ctaText}`;
+                } else if (isFirst) {
+                    vo = angle.hook(data.name);
+                } else if (isLast) {
+                    vo = `Cocok banget buat ${data.audience}. ${ctaText}`;
+                } else {
+                    vo = `Lihat sendiri kualitas ${data.name} ini, ${data.benefits}. Nyaman dan bikin makin percaya diri!`;
+                }
+
+                const prompt = `Vertical 9:16 photorealistic commercial affiliate video (${dur} detik). Subjek: ${data.model}. Lokasi: ${data.location}. Pencahayaan: ${data.lighting}. Adegan: ${visualBase}. Aturan Produk: ${catRule} Gaya & Mood: ${data.tone}. ATURAN WAJIB: Video bersih 100% TANPA ikon keranjang, TANPA stiker, TANPA teks overlay, dan TANPA animasi grafis/gambar tambahan apapun.`;
+
+                scripts.push({ sceneNum: i + 1, duration: dur, vo, prompt });
+            }
+
+            return { angleTitle: angle.title, flowTitle: flow.title, sceneCount: data.sceneCount, scripts };
+        }
+
+        function renderMainResult(data) {
+            const idea = buildIdeaData(data);
+            const container = document.getElementById('scenes-output');
+            document.getElementById('result-badge').textContent = `${data.sceneCount} Scene • ${data.durations.reduce((a, b) => a + b, 0)} dtk`;
+
+            container.innerHTML = idea.scripts.map((sc) => `
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3 break-words">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+                            Scene ${sc.sceneNum} &bull; ${sc.duration} dtk
+                        </span>
+                        <button type="button" onclick="copyTextSafe(this.dataset.prompt, 'Prompt Scene ${sc.sceneNum} disalin!')" data-prompt="${escapeAttr(sc.prompt)}"
+                            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 transition">
+                            <i class="fa-solid fa-copy mr-1"></i>Copy Prompt
+                        </button>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 mb-1">Naskah Voiceover (ID)</p>
+                        <p class="text-sm text-white leading-relaxed">"${escapeHtml(sc.vo)}"</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Prompt Video AI (9:16 Bersih)</p>
+                        <p class="text-xs text-slate-300 leading-relaxed bg-slate-900/90 border border-slate-800 rounded-lg p-3">${escapeHtml(sc.prompt)}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            currentVoiceoverText = idea.scripts.map(s => `[Scene ${s.sceneNum} - ${s.duration} dtk]\n${s.vo}`).join('\n\n');
+            currentMasterPrompt = [
+                `=== AFFILIATE VIDEO STUDIO MASTER PROMPT ===`,
+                `Produk: ${data.name} (${data.category})`,
+                `Keunggulan: ${data.benefits}`,
+                `Target Audiens: ${data.audience}`,
+                `Hook: ${idea.angleTitle}`,
+                `Alur: ${idea.flowTitle}`,
+                `Gaya Bahasa: ${data.tone}`,
+                `Lokasi: ${data.location}`,
+                `Pencahayaan: ${data.lighting}`,
+                `Catatan Wajib: Video bersih tanpa ikon keranjang, stiker, teks overlay, atau animasi grafis tambahan.\n`,
+                ...idea.scripts.map(s => `--- SCENE ${s.sceneNum} (${s.duration} dtk) ---\nVO: ${s.vo}\nPROMPT: ${s.prompt}\n`)
+            ].join('\n');
+
+            // Upload Kit
+            const catTag = data.category.replace(/[^a-zA-Z0-9]/g, '');
+            const nameTag = data.name.replace(/[^a-zA-Z0-9]/g, '').slice(0, 18);
+            currentCaptionText = `${idea.scripts[0].vo}\n\n${data.name} ini wajib banget kamu punya karena ${data.benefits}.\n\n#${catTag} #${nameTag} #RekomendasiProduk #RacunBelanja #AffiliateIndonesia`;
+            document.getElementById('caption-output').textContent = currentCaptionText;
+
+            const thumbs = [`Nyesel Baru Tahu!`, `Worth It Gak Sih?`, `Wajib Punya Ini!`, `Aslinya Secakep Ini!`];
+            document.getElementById('thumbnail-suggestions').innerHTML = thumbs.map(t => `
+                <button type="button" onclick="copyTextSafe('${escapeAttr(t)}', 'Teks thumbnail disalin!')"
+                    class="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-[11px] font-semibold text-amber-300 transition">
+                    ${escapeHtml(t)}
+                </button>
+            `).join('');
+
+            document.getElementById('audio-suggestion').textContent = data.tone.includes('Elegan') ? 'Akustik lembut / instrumental aesthetic (volume 15–20%)' : 'Musik pop upbeat / tren viral ceria (volume 15%)';
+            document.getElementById('posting-time-suggestion').textContent = '11.30–13.00 (Istirahat siang) atau 19.00–21.00 (Prime time malam)';
+            currentThumbnailPrompt = `Vertical 9:16 high-impact affiliate video cover/thumbnail for "${data.name}" (${data.category}). Subject: ${data.model}. Setting: ${data.location}. Lighting: ${data.lighting}. Highlighting benefits: ${data.benefits}. Clean editorial composition, sharp focus on product, no watermarks, no extra icons.`;
+            document.getElementById('thumbnail-prompt-output').textContent = currentThumbnailPrompt;
+            document.getElementById('upload-kit-section').classList.remove('hidden');
+        }
+
+        function appendChipValue(inputId, value) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const parts = input.value
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+            const exists = parts.some(p => p.toLowerCase() === value.toLowerCase());
+            if (!exists) {
+                parts.push(value);
+                input.value = parts.join(', ');
+                saveLastFormState();
+            }
+        }
+
+        function renderBenefitChips() {
+            const container = document.getElementById('benefit-chips');
+            const categorySelect = document.getElementById('product-category');
+            if (!container || !categorySelect) return;
+            const items = benefitPresets[categorySelect.value] || benefitPresets['Fashion & Pakaian'];
+            container.innerHTML = items.map(item => `
+                <button type="button" onclick="appendChipValue('product-benefits', '${escapeAttr(item)}')"
+                    class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-500/40 text-[11px] font-medium text-slate-300 hover:text-emerald-300 transition">
+                    + ${escapeHtml(item)}
+                </button>
+            `).join('');
+        }
+
+        function renderAudienceChips() {
+            const container = document.getElementById('audience-chips');
+            if (!container) return;
+            container.innerHTML = audienceOptions.map(item => `
+                <button type="button" onclick="appendChipValue('target-audience', '${escapeAttr(item)}')"
+                    class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-500/40 text-[11px] font-medium text-slate-300 hover:text-emerald-300 transition">
+                    + ${escapeHtml(item)}
+                </button>
+            `).join('');
+        }
+
+        function randomizePromoAngle() {
+            const select = document.getElementById('promo-angle');
+            if (!select) return;
+            const keys = Object.keys(promoAngles);
+            if (!keys.length) return;
+            const current = select.value;
+            const pool = keys.filter(k => k !== current);
+            const nextKey = pool[Math.floor(Math.random() * pool.length)] || keys[0];
+            select.value = nextKey;
+            saveLastFormState();
+            showToast(`Hook diganti ke: ${promoAngles[nextKey].title}`);
+        }
+
+        function copyVoiceoverOnly() {
+            copyTextSafe(currentVoiceoverText, 'Naskah Voiceover disalin!');
+        }
+
+        function copyMasterPrompt() {
+            copyTextSafe(currentMasterPrompt, 'Master Prompt disalin!');
+        }
+
+        function copyCaptionText() {
+            copyTextSafe(currentCaptionText, 'Caption & Hashtag disalin!');
+        }
+
+        function copyThumbnailPrompt() {
+            copyTextSafe(currentThumbnailPrompt, 'Prompt Thumbnail disalin!');
+        }
+
+        function generateAll10Ideas() {
+            const data = getFormData();
+            if (!data.name) {
+                switchFormTab(1);
+                document.getElementById('product-name').focus();
+                return showToast('Nama produk wajib diisi di Tab 1!', 'error');
+            }
+            saveLastFormState();
+            const keys = Object.keys(promoAngles).slice(0, 10);
+            const container = document.getElementById('all-ideas-output');
+            const section = document.getElementById('all-ideas-section');
+
+            container.innerHTML = keys.map((key, idx) => {
+                const idea = buildIdeaData(data, key);
+                const combinedText = idea.scripts.map(s => `Scene ${s.sceneNum} (${s.duration} dtk)\nVO: ${s.vo}\nPrompt: ${s.prompt}`).join('\n\n');
+                return `
+                    <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-3 break-words">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
+                            <div>
+                                <span class="text-[11px] font-bold text-amber-400 uppercase">Ide #${idx + 1}</span>
+                                <h4 class="text-sm font-bold text-white">${escapeHtml(idea.angleTitle)}</h4>
+                            </div>
+                            <button type="button" onclick="copyTextSafe(this.dataset.bundle, 'Ide #${idx + 1} disalin!')" data-bundle="${escapeAttr(combinedText)}"
+                                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
+                                <i class="fa-solid fa-copy mr-1"></i>Copy Ide
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            ${idea.scripts.map(sc => `
+                                <div class="rounded-lg bg-slate-900/80 border border-slate-800/80 p-3 space-y-1">
+                                    <p class="text-[11px] font-bold text-emerald-400">Scene ${sc.sceneNum} (${sc.duration} dtk)</p>
+                                    <p class="text-xs text-white">"${escapeHtml(sc.vo)}"</p>
+                                    <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(sc.prompt)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            section.classList.remove('hidden');
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('10 Variasi Ide Promosi berhasil dibuat!');
+        }
+
+        function saveLastFormState() {
+            try {
+                const state = {
+                    name: document.getElementById('product-name').value,
+                    category: document.getElementById('product-category').value,
+                    benefits: document.getElementById('product-benefits').value,
+                    audience: document.getElementById('target-audience').value,
+                    angleKey: document.getElementById('promo-angle').value,
+                    flowKey: document.getElementById('video-flow').value,
+                    tone: document.getElementById('tone-style').value,
+                    ctaKey: document.getElementById('cta-style').value,
+                    model: document.getElementById('model-style').value,
+                    location: document.getElementById('location-style').value,
+                    lighting: document.getElementById('lighting-style').value,
+                    sceneCount: document.getElementById('scene-count').value,
+                    durations: getDurations()
+                };
+                localStorage.setItem(STORAGE_KEY_FORM, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function loadLastFormState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_FORM);
+                if (!raw) return;
+                const state = JSON.parse(raw);
+                if (state.name) document.getElementById('product-name').value = state.name;
+                if (state.category) document.getElementById('product-category').value = state.category;
+                if (state.benefits) document.getElementById('product-benefits').value = state.benefits;
+                if (state.audience) document.getElementById('target-audience').value = state.audience;
+                if (state.angleKey) document.getElementById('promo-angle').value = state.angleKey;
+                if (state.flowKey) document.getElementById('video-flow').value = state.flowKey;
+                if (state.tone) document.getElementById('tone-style').value = state.tone;
+                if (state.ctaKey) document.getElementById('cta-style').value = state.ctaKey;
+                if (state.model) document.getElementById('model-style').value = state.model;
+                if (state.location) document.getElementById('location-style').value = state.location;
+                if (state.lighting) document.getElementById('lighting-style').value = state.lighting;
+                if (state.sceneCount) document.getElementById('scene-count').value = state.sceneCount;
+
+                renderDurationInputs();
+                if (Array.isArray(state.durations)) {
+                    const inputs = document.querySelectorAll('#scene-durations-container input');
+                    state.durations.forEach((d, idx) => {
+                        if (inputs[idx]) inputs[idx].value = d;
+                    });
+                    updateTotalDuration();
+                }
+            } catch (e) {}
+        }
+
+        function saveCurrentToHistory() {
+            const name = document.getElementById('product-name').value.trim();
+            if (!name) return showToast('Isi nama produk dulu sebelum menyimpan.', 'error');
+            try {
+                const history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || '[]');
+                const entry = {
+                    name,
+                    category: document.getElementById('product-category').value,
+                    benefits: document.getElementById('product-benefits').value.trim(),
+                    audience: document.getElementById('target-audience').value.trim(),
+                    savedAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+                };
+                const filtered = history.filter(item => item.name.toLowerCase() !== name.toLowerCase());
+                filtered.unshift(entry);
+                localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(filtered.slice(0, 9)));
+                renderHistory();
+                showToast('Produk disimpan ke riwayat!');
+            } catch (e) {
+                showToast('Gagal menyimpan riwayat.', 'error');
+            }
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('history-list');
+            if (!container) return;
+            try {
+                const history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || '[]');
+                if (!history.length) {
+                    container.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-2">Belum ada riwayat produk tersimpan.</div>`;
+                    return;
+                }
+                container.innerHTML = history.map((item, idx) => `
+                    <button type="button" onclick="loadFromHistory(${idx})"
+                        class="text-left rounded-xl bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/40 p-3 transition">
+                        <p class="text-xs font-bold text-white truncate">${escapeHtml(item.name)}</p>
+                        <p class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(item.category)} &bull; ${escapeHtml(item.savedAt || '')}</p>
+                    </button>
+                `).join('');
+            } catch (e) {
+                container.innerHTML = '';
+            }
+        }
+
+        function loadFromHistory(idx) {
+            try {
+                const history = JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || '[]');
+                const item = history[idx];
+                if (!item) return;
+                document.getElementById('product-name').value = item.name || '';
+                document.getElementById('product-category').value = item.category || 'Fashion & Pakaian';
+                document.getElementById('product-benefits').value = item.benefits || '';
+                document.getElementById('target-audience').value = item.audience || '';
+                saveLastFormState();
+                showToast(`Memuat "${item.name}"`);
+            } catch (e) {}
+        }
+
+        function clearHistory() {
+            localStorage.removeItem(STORAGE_KEY_HISTORY);
+            renderHistory();
+            showToast('Riwayat dihapus.');
+        }
+
+        function resetForm() {
+            document.getElementById('generator-form').reset();
+            localStorage.removeItem(STORAGE_KEY_FORM);
+            renderDurationInputs();
+            switchFormTab(1);
+            showToast('Form telah direset.');
+        }
+
+        function switchFormTab(step) {
+            document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
+            const activePanel = document.getElementById(`tab-panel-${step}`);
+            if (activePanel) activePanel.classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach((btn) => {
+                const isActive = parseInt(btn.dataset.tab, 10) === step;
+                btn.classList.toggle('bg-emerald-500', isActive);
+                btn.classList.toggle('text-slate-950', isActive);
+                btn.classList.toggle('shadow', isActive);
+                btn.classList.toggle('text-slate-400', !isActive);
+                btn.classList.toggle('hover:text-white', !isActive);
+                btn.classList.toggle('hover:bg-slate-800/80', !isActive);
+
+                const badge = btn.querySelector('span:first-child');
+                if (badge) {
+                    badge.classList.toggle('bg-slate-950/20', isActive);
+                    badge.classList.toggle('bg-slate-800', !isActive);
+                }
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        document.getElementById('generator-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = getFormData();
+            if (!data.name) {
+                switchFormTab(1);
+                document.getElementById('product-name').focus();
+                return showToast('Nama produk wajib diisi di Tab 1!', 'error');
+            }
+            saveLastFormState();
+            renderMainResult(data);
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('Prompt & Voiceover berhasil dibuat!');
+        });
+
+        document.querySelectorAll('#generator-form input, #generator-form select, #generator-form textarea').forEach(el => {
+            el.addEventListener('change', saveLastFormState);
+        });
+
+        document.getElementById('product-category').addEventListener('change', renderBenefitChips);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLastFormState();
+            renderBenefitChips();
+            renderAudienceChips();
+            renderDurationInputs();
+            renderHistory();
+        });
+    </script>
+</body>
+</html>
